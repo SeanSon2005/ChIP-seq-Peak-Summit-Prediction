@@ -1,0 +1,30 @@
+_target_: src.models.summit_module.SummitLitModule
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 3e-4
+  weight_decay: 1e-2
+
+# Use null or a built-in scheduler from torch.optim.lr_scheduler.
+scheduler: null
+
+net:
+  _target_: src.models.components.multi_cnn_se_net.SummitConvSENet
+  cfg:
+    _target_: src.models.components.multi_cnn_se_net.SummitConvSEConfig
+    input_channels: 4
+    num_classes: 141
+    conv_channels: 128
+    kernel_sizes: [3, 7, 21]
+    conv_dropout: 0.0
+    width: 128
+    stage_blocks: [1, 1, 1]
+    dilations: [1, 2, 4]
+    res_dropout: 0.2
+    res_drop_paths: [0.0, 0.01, 0.02]
+    res_kernel_size: 3
+
+compile: false
+num_classes: 141
+label_min_pos: 31

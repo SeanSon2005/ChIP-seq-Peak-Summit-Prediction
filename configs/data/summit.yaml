@@ -1,0 +1,18 @@
+_target_: src.data.summit_datamodule.SummitDataModule
+
+data_dir: ${paths.data_dir}
+centered_fasta: boundcentered.fasta
+randomoffset_fasta: boundrandomoffset.fasta
+train_ratio: 0.9
+seed: 42
+
+batch_size: 256
+num_workers: 4
+pin_memory: True
+
+train_shift_max: 85
+val_shift_max: 85
+train_rc_prob: 0.5
+val_rc_prob: 0.5
+train_jitter_prob: 0.02
+val_jitter_prob: 0.0

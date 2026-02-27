@@ -1,0 +1,7 @@
+pwm:
+  motif_len: 12
+  pseudo_count: 0.5
+  max_iters: 30
+  n_restarts: 10
+  both_strands: true
+  convergence_threshold: 1e-5
